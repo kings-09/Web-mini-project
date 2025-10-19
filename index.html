@@ -1,0 +1,91 @@
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TechZone — Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">TechZone</a>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <button id="cartBtn" class="cart-btn">Cart (<span id="cartCount">0</span>)</button>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="container hero-inner">
+                <h1>Welcome to TechZone</h1>
+                <p>Your source for quality electronics and IT accessories — curated, affordable, and ready to ship.</p>
+                <a class="btn" href="products.html">Shop Now</a>
+            </div>
+        </section>
+
+
+        <section class="features container">
+            <div class="feature">
+                <h3>Curated Selection</h3>
+                <p>Handpicked electronic essentials for students and professionals.</p>
+            </div>
+            <div class="feature">
+                <h3>Fast Support</h3>
+                <p>Contact us for product inquiries and quick replies.</p>
+            </div>
+            <div class="feature">
+                <h3>Secure</h3>
+                <p>Simple checkout demo — secure payment integrations.</p>
+            </div>
+        </section>
+
+        <section class="popular container">
+            <h2>Popular Products</h2>
+            <div class="grid" id="popularGrid">
+                <!-- Small selection — items mirror products page -->
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© <span id="year"></span> TechZone. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <div id="cartModal" class="cart-modal hidden" aria-hidden="true">
+        <div class="cart-panel">
+            <button id="closeCart" class="close">×</button>
+            <h3>Your Cart</h3>
+            <ul id="cartList" class="cart-list"></ul>
+            <div class="cart-actions">
+                <p>Total: <strong id="cartTotal">$0.00</strong></p>
+                <button id="checkoutBtn" class="btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+    <script>
+        // Small script to seed popular section from same product list
+        document.addEventListener('DOMContentLoaded', ()=>{
+            const popularGrid = document.getElementById('popularGrid');
+            const products = window.__TZ_PRODUCTS || [];
+            const top = products.slice(0,4);
+            top.forEach(p=>{
+                const card = document.createElement('article');
+                card.className = 'card';
+                card.innerHTML = `\n <img src="${p.image}" alt="${p.name}">\n <h4>${p.name}</h4>\n <p class="price">$${p.price.toFixed(2)}</p>\n <button class=\"btn small add-btn\" data-id=\"${p.id}\">Add to Cart</button>`;
+                popularGrid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

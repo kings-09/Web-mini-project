@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TechZone — Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">TechZone</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <button id="cartBtnTop" class="cart-btn">Cart (<span id="cartCountTop">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Products</h1>
+    <p class="lead">Browse our selection of electronics and IT accessories. Click "Add to Cart" to try the demo cart.</p>
+
+    <div class="grid" id="productsGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year2"></span> TechZone.</p>
+    </div>
+  </footer>
+
+  <div id="cartModal2" class="cart-modal hidden" aria-hidden="true">
+    <div class="cart-panel">
+      <button id="closeCart2" class="close">×</button>
+      <h3>Your Cart</h3>
+      <ul id="cartList2" class="cart-list"></ul>
+      <div class="cart-actions">
+        <p>Total: <strong id="cartTotal2">$0.00</strong></p>
+        <button id="checkoutBtn2" class="btn">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Render products from script's product data
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const grid = document.getElementById('productsGrid');
+      const products = window.__TZ_PRODUCTS || [];
+      products.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `\n          <img src="${p.image}" alt="${p.name}">\n          <h4>${p.name}</h4>\n          <p class="price">$${p.price.toFixed(2)}</p>\n          <p class=\"desc\">${p.description}</p>\n          <div class=\"card-actions\">\n            <button class=\"btn add-btn\" data-id=\"${p.id}\">Add to Cart</button>\n            <button class=\"btn outline\" onclick=\"window.alert('Buy Now (demo)')\">Buy Now</button>\n          </div>`;
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
